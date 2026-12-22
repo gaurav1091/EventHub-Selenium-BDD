@@ -1,0 +1,1409 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.eventhub:eventhub-selenium-bdd >-----------------
+[INFO] Building EventHub Selenium Java BDD Framework 1.0.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ eventhub-selenium-bdd ---
+[INFO] skip non existing resourceDirectory /home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ eventhub-selenium-bdd ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ eventhub-selenium-bdd ---
+[INFO] Copying 34 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ eventhub-selenium-bdd ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 50 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.3.1:test (default-test) @ eventhub-selenium-bdd ---
+[INFO] Using auto detected provider org.apache.maven.surefire.testng.TestNGProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running TestSuite
+
+@admin @ui @owner-platform @risk-admin @intent-admin @impact-admin @p1 @regression @stateful @api-cleanup
+Scenario: Admin can create a disposable event and find it in discovery    # src/test/resources/features/admin/admin_event_management.feature:25
+Dec 22, 2026 2:19:52 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:19:52 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                        # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39253}, goog:processID: 2301, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39253/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 87e51baed924bac963e781ed9fbe5a0b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+  When I create a one-seat admin event through the API                    # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatAdminEventThroughTheApi()
+  And I open the Admin Events page                                        # com.eventhub.automation.steps.AdminSteps.iOpenTheAdminEventsPage()
+  Then the created admin event should appear in the admin table           # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldAppearInTheAdminTable()
+  And the created admin event should appear in event discovery            # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldAppearInEventDiscovery()
+  When I clean up the created admin event through API                     # com.eventhub.automation.steps.AdminSteps.iCleanUpTheCreatedAdminEventThroughApi()
+  Then the created admin event should not appear through API or discovery # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldNotAppearThroughApiOrDiscovery()
+
+    Embedding failure screenshot [image/png 491737 bytes]
+
+
+@admin @ui @owner-platform @risk-admin @intent-admin @impact-admin @p1 @regression @stateful @api-cleanup @negative @intent-capacity
+Scenario: Sold-out admin event is unavailable from discovery                                # src/test/resources/features/admin/admin_event_management.feature:34
+Dec 22, 2026 2:20:12 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:20:12 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                                          # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43081}, goog:processID: 2572, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43081/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8cc5b7421b374b8e0401d7d90aa745c1
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+  When I create a sold-out one-seat admin event through the API                             # com.eventhub.automation.steps.AdminSteps.iCreateASoldOutOneSeatAdminEventThroughTheApi()
+  Then the created admin event should show no remaining seats or be unavailable for booking # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldShowNoRemainingSeatsOrBeUnavailableForBooking()
+
+    Embedding failure screenshot [image/png 491741 bytes]
+
+
+@api @contract @owner-platform @risk-contract @intent-api-contract @impact-api @p0 @smoke @stateful @intent-booking
+Scenario: Authenticated user can create and cancel a booking through API          # src/test/resources/features/api/api_contract.feature:50
+  When I create a booking through the API                                         # com.eventhub.automation.steps.ApiSteps.iCreateABookingThroughTheApi()
+  Then the API booking response should include a booking reference                # com.eventhub.automation.steps.ApiSteps.theApiBookingResponseShouldIncludeABookingReference()
+  And the API response should match schema "schemas/booking-response.schema.json" # com.eventhub.automation.steps.ApiSteps.theApiResponseShouldMatchSchema(java.lang.String)
+  When I cancel the API-created booking                                           # com.eventhub.automation.steps.ApiSteps.iCancelTheApiCreatedBooking()
+  Then the API booking cancellation should be successful                          # com.eventhub.automation.steps.ApiSteps.theApiBookingCancellationShouldBeSuccessful()
+
+@api @contract @owner-platform @risk-contract @intent-api-contract @impact-api @p1 @regression @stateful @intent-booking
+Scenario: Booking cancellation is not silently repeatable          # src/test/resources/features/api/api_contract.feature:58
+  When I create a booking through the API                          # com.eventhub.automation.steps.ApiSteps.iCreateABookingThroughTheApi()
+  Then the API booking response should include a booking reference # com.eventhub.automation.steps.ApiSteps.theApiBookingResponseShouldIncludeABookingReference()
+  When I cancel the API-created booking                            # com.eventhub.automation.steps.ApiSteps.iCancelTheApiCreatedBooking()
+  Then the API booking cancellation should be successful           # com.eventhub.automation.steps.ApiSteps.theApiBookingCancellationShouldBeSuccessful()
+  When I cancel the API-created booking again                      # com.eventhub.automation.steps.ApiSteps.iCancelTheApiCreatedBookingAgain()
+  Then the API should reject the request with an error response    # com.eventhub.automation.steps.ApiSteps.theApiShouldRejectTheRequestWithAnErrorResponse()
+
+@api @contract @owner-platform @risk-contract @intent-api-contract @impact-api @p1 @regression @stateful @api-cleanup @intent-booking
+Scenario: Booking list maps to POJO responses after API booking creation             # src/test/resources/features/api/api_contract.feature:116
+  When I create a booking through the API                                            # com.eventhub.automation.steps.ApiSteps.iCreateABookingThroughTheApi()
+  And I request bookings through the API                                             # com.eventhub.automation.steps.ApiSteps.iRequestBookingsThroughTheApi()
+  Then the API bookings response should map to booking POJOs for the created booking # com.eventhub.automation.steps.ApiSteps.theApiBookingsResponseShouldMapToBookingPojosForTheCreatedBooking()
+
+@api @contract @owner-platform @risk-contract @intent-api-contract @impact-api @p1 @regression @stateful @api-cleanup @intent-booking
+Scenario: Duplicate booking attempts are handled consistently                # src/test/resources/features/api/api_contract.feature:122
+  When I create the same booking through the API twice                       # com.eventhub.automation.steps.ApiSteps.iCreateTheSameBookingThroughTheApiTwice()
+  Then the duplicate booking response should follow the booking API contract # com.eventhub.automation.steps.ApiSteps.theDuplicateBookingResponseShouldFollowTheBookingApiContract()
+
+@api @contract @owner-platform @risk-contract @intent-api-contract @impact-api @p1 @regression @stateful @api-cleanup @intent-capacity
+Scenario: Event capacity boundary rejects booking beyond available seats # src/test/resources/features/api/api_contract.feature:127
+  When I create a one-seat event through the API                         # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatEventThroughTheApi()
+  And I book the full API event capacity                                 # com.eventhub.automation.steps.ApiSteps.iBookTheFullApiEventCapacity()
+  And I create one more booking for the capacity-bound event             # com.eventhub.automation.steps.ApiSteps.iCreateOneMoreBookingForTheCapacityBoundEvent()
+  Then the API should reject the request with an error response          # com.eventhub.automation.steps.ApiSteps.theApiShouldRejectTheRequestWithAnErrorResponse()
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p0 @smoke @stateful @critical
+Scenario: User can book a ticket and view it under My Bookings # src/test/resources/features/bookings/booking_lifecycle.feature:8
+Dec 22, 2026 2:20:56 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:20:56 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                             # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40753}, goog:processID: 2853, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40753/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 96640567f801eefb903dc718fdc4d28f
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 1 ticket for a bookable event                    # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  Then I should see the booking confirmation                   # com.eventhub.automation.steps.BookingSteps.iShouldSeeTheBookingConfirmation()
+  When I open My Bookings from the confirmation                # com.eventhub.automation.steps.BookingSteps.iOpenMyBookingsFromTheConfirmation()
+  Then I should see booking for the selected event             # com.eventhub.automation.steps.BookingSteps.iShouldSeeBookingForTheSelectedEvent()
+
+    Embedding failure screenshot [image/png 491738 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful
+Scenario Outline: User can book tickets and see confirmation # src/test/resources/features/bookings/booking_lifecycle.feature:21
+Dec 22, 2026 2:21:14 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:21:14 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                           # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40257}, goog:processID: 3114, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40257/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: a5e172a84ee1e194f4ea847fd94958fa
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 1 tickets for a bookable event                 # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  Then I should see the booking confirmation                 # com.eventhub.automation.steps.BookingSteps.iShouldSeeTheBookingConfirmation()
+
+    Embedding failure screenshot [image/png 491738 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful
+Scenario Outline: User can book tickets and see confirmation # src/test/resources/features/bookings/booking_lifecycle.feature:22
+Dec 22, 2026 2:21:32 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:21:32 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                           # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44241}, goog:processID: 3374, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44241/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7d23c25849bb2fe44483437e27602a34
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 2 tickets for a bookable event                 # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  Then I should see the booking confirmation                 # com.eventhub.automation.steps.BookingSteps.iShouldSeeTheBookingConfirmation()
+
+    Embedding failure screenshot [image/png 491741 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful @critical
+Scenario: Booking confirmation shows customer, quantity, event, and total                     # src/test/resources/features/bookings/booking_lifecycle.feature:25
+Dec 22, 2026 2:21:51 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:21:51 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                                            # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:37935}, goog:processID: 3632, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:37935/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 661e9b8f5aea2bade5ccc7e4cdee36d0
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 2 tickets for a bookable event                                                  # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  Then the booking confirmation should show the selected event, customer, quantity, and total # com.eventhub.automation.steps.BookingSteps.theBookingConfirmationShouldShowTheSelectedEventCustomerQuantityAndTotal()
+
+    Embedding failure screenshot [image/png 491743 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful
+Scenario: User can view booking details            # src/test/resources/features/bookings/booking_lifecycle.feature:30
+Dec 22, 2026 2:22:09 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:22:09 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                 # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40803}, goog:processID: 3889, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40803/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 6b26f5fef771ab369c616aa8c0599b3b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 1 ticket for a bookable event        # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  And I open My Bookings from the confirmation     # com.eventhub.automation.steps.BookingSteps.iOpenMyBookingsFromTheConfirmation()
+  And I open the booking details                   # com.eventhub.automation.steps.BookingSteps.iOpenTheBookingDetails()
+  Then I should see booking for the selected event # com.eventhub.automation.steps.BookingSteps.iShouldSeeBookingForTheSelectedEvent()
+
+    Embedding failure screenshot [image/png 491741 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful @critical
+Scenario: User can cancel a booking                                # src/test/resources/features/bookings/booking_lifecycle.feature:37
+Dec 22, 2026 2:22:27 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:22:27 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                 # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44341}, goog:processID: 4146, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ded69981f1f858564f0d3e1034fb4999
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 1 ticket for a bookable event                        # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  And I open My Bookings from the confirmation                     # com.eventhub.automation.steps.BookingSteps.iOpenMyBookingsFromTheConfirmation()
+  And I cancel the booking                                         # com.eventhub.automation.steps.BookingSteps.iCancelTheBooking()
+  Then no bookings for the current Selenium customer should remain # com.eventhub.automation.steps.BookingSteps.noBookingsForTheCurrentSeleniumCustomerShouldRemain()
+
+    Embedding failure screenshot [image/png 491743 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful
+Scenario: User can clear all bookings                              # src/test/resources/features/bookings/booking_lifecycle.feature:44
+Dec 22, 2026 2:22:45 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:22:45 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                 # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40399}, goog:processID: 4401, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40399/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7e16710a714453f5f290f48749d08f94
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I book 1 ticket for a bookable event                        # com.eventhub.automation.steps.BookingSteps.iBookTicketsForABookableEvent(int)
+  And I open My Bookings from the confirmation                     # com.eventhub.automation.steps.BookingSteps.iOpenMyBookingsFromTheConfirmation()
+  And I clear all bookings                                         # com.eventhub.automation.steps.BookingSteps.iClearAllBookings()
+  Then no bookings for the current Selenium customer should remain # com.eventhub.automation.steps.BookingSteps.noBookingsForTheCurrentSeleniumCustomerShouldRemain()
+
+    Embedding failure screenshot [image/png 491743 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful @api-cleanup @negative
+Scenario: Booking cannot exceed available tickets        # src/test/resources/features/bookings/booking_lifecycle.feature:73
+Dec 22, 2026 2:23:03 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:23:03 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                       # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38709}, goog:processID: 4659, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:38709/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9a4707be4ca61b654e02f46a3cf25850
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I create a one-seat admin event through the API   # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatAdminEventThroughTheApi()
+  And I open booking details for the created admin event # com.eventhub.automation.steps.AdminSteps.iOpenBookingDetailsForTheCreatedAdminEvent()
+  Then the ticket quantity should be 1                   # com.eventhub.automation.steps.BookingSteps.theTicketQuantityShouldBe(int)
+  And the ticket decrement control should be disabled    # com.eventhub.automation.steps.BookingSteps.theTicketDecrementControlShouldBeDisabled()
+  And the ticket increment control should be disabled    # com.eventhub.automation.steps.BookingSteps.theTicketIncrementControlShouldBeDisabled()
+
+    Embedding failure screenshot [image/png 491737 bytes]
+
+
+@bookings @ui @owner-platform @risk-revenue @intent-booking @impact-bookings @p1 @regression @stateful @intent-cleanup
+Scenario: Selenium-created bookings can be cleaned through API     # src/test/resources/features/bookings/booking_lifecycle.feature:103
+Dec 22, 2026 2:23:23 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:23:23 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                 # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43685}, goog:processID: 4928, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43685/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 95ac4605667ed814bc4332e9d0a8676d
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+  When I create a booking through the API for cleanup              # com.eventhub.automation.steps.BookingSteps.iCreateABookingThroughTheApiForCleanup()
+  And I clean Selenium-created bookings through the API            # com.eventhub.automation.steps.BookingSteps.iCleanSeleniumCreatedBookingsThroughTheApi()
+  Then no bookings for the current Selenium customer should remain # com.eventhub.automation.steps.BookingSteps.noBookingsForTheCurrentSeleniumCustomerShouldRemain()
+  And My Bookings should show an empty state                       # com.eventhub.automation.steps.BookingSteps.myBookingsShouldShowAnEmptyState()
+
+    Embedding failure screenshot [image/png 491744 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression
+Scenario: Booking created through API is visible in My Bookings    # src/test/resources/features/hybrid/api_ui_hybrid.feature:8
+Dec 22, 2026 2:23:42 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:23:42 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                 # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:36089}, goog:processID: 5206, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:36089/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 66270e0b0f351ed3a1c2f851d83a0bae
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a booking through the API for cleanup              # com.eventhub.automation.steps.BookingSteps.iCreateABookingThroughTheApiForCleanup()
+  And I directly open protected route "/bookings"                  # com.eventhub.automation.steps.AuthSteps.iDirectlyOpenProtectedRoute(java.lang.String)
+  Then I should see booking for the selected event                 # com.eventhub.automation.steps.BookingSteps.iShouldSeeBookingForTheSelectedEvent()
+  When I clean Selenium-created bookings through the API           # com.eventhub.automation.steps.BookingSteps.iCleanSeleniumCreatedBookingsThroughTheApi()
+  Then no bookings for the current Selenium customer should remain # com.eventhub.automation.steps.BookingSteps.noBookingsForTheCurrentSeleniumCustomerShouldRemain()
+
+    Embedding failure screenshot [image/png 491744 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression @api-cleanup
+Scenario: API-created event is searchable and deep-linkable in the UI # src/test/resources/features/hybrid/api_ui_hybrid.feature:16
+Dec 22, 2026 2:24:00 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:24:00 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                    # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46213}, goog:processID: 5465, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46213/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3b229d5aa4d6c845cca6fd6053e66824
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a one-seat admin event through the API                # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatAdminEventThroughTheApi()
+  Then the created admin event should appear in event discovery       # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldAppearInEventDiscovery()
+  When I directly open event detail for the created admin event       # com.eventhub.automation.steps.EventSteps.iDirectlyOpenEventDetailForTheCreatedAdminEvent()
+  Then I should see metadata for the created admin event              # com.eventhub.automation.steps.EventSteps.iShouldSeeMetadataForTheCreatedAdminEvent()
+
+    Embedding failure screenshot [image/png 491737 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression @api-cleanup
+Scenario: API-created event appears in admin management and discovery # src/test/resources/features/hybrid/api_ui_hybrid.feature:23
+Dec 22, 2026 2:24:20 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:24:20 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                    # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43341}, goog:processID: 5721, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c422c151c6ce6d5bcfb305b8eb0b3cba
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a one-seat admin event through the API                # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatAdminEventThroughTheApi()
+  And I open the Admin Events page                                    # com.eventhub.automation.steps.AdminSteps.iOpenTheAdminEventsPage()
+  Then the created admin event should appear in the admin table       # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldAppearInTheAdminTable()
+  And the created admin event should appear in event discovery        # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldAppearInEventDiscovery()
+
+    Embedding failure screenshot [image/png 491735 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression @api-cleanup
+Scenario: UI booking for API-created event is visible through the API  # src/test/resources/features/hybrid/api_ui_hybrid.feature:30
+Dec 22, 2026 2:24:39 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:24:39 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                     # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:45939}, goog:processID: 5978, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:45939/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7121d40670bc8b72e891edc804028827
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a one-seat admin event through the API                 # com.eventhub.automation.steps.AdminSteps.iCreateAOneSeatAdminEventThroughTheApi()
+  And I book 1 ticket for the created admin event                      # com.eventhub.automation.steps.AdminSteps.iBookTicketForTheCreatedAdminEvent(int)
+  Then I should see the booking confirmation                           # com.eventhub.automation.steps.BookingSteps.iShouldSeeTheBookingConfirmation()
+  When I request bookings through the API                              # com.eventhub.automation.steps.ApiSteps.iRequestBookingsThroughTheApi()
+  Then the API bookings response should include the UI-created booking # com.eventhub.automation.steps.ApiSteps.theApiBookingsResponseShouldIncludeTheUiCreatedBooking()
+
+    Embedding failure screenshot [image/png 491737 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression @api-cleanup
+Scenario: API cleanup of an API-created booking is reflected in the UI # src/test/resources/features/hybrid/api_ui_hybrid.feature:38
+Dec 22, 2026 2:24:59 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:24:59 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                     # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39403}, goog:processID: 6238, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39403/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 1b8476dacfc137b3ba277f2fb38ecc07
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a booking through the API for cleanup                  # com.eventhub.automation.steps.BookingSteps.iCreateABookingThroughTheApiForCleanup()
+  And I directly open protected route "/bookings"                      # com.eventhub.automation.steps.AuthSteps.iDirectlyOpenProtectedRoute(java.lang.String)
+  Then I should see booking for the selected event                     # com.eventhub.automation.steps.BookingSteps.iShouldSeeBookingForTheSelectedEvent()
+  When I clean Selenium-created bookings through the API               # com.eventhub.automation.steps.BookingSteps.iCleanSeleniumCreatedBookingsThroughTheApi()
+  And I directly open protected route "/bookings"                      # com.eventhub.automation.steps.AuthSteps.iDirectlyOpenProtectedRoute(java.lang.String)
+  Then no bookings for the current Selenium customer should remain     # com.eventhub.automation.steps.BookingSteps.noBookingsForTheCurrentSeleniumCustomerShouldRemain()
+
+    Embedding failure screenshot [image/png 491735 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression
+Scenario: API-created booking details can be opened in the UI # src/test/resources/features/hybrid/api_ui_hybrid.feature:47
+Dec 22, 2026 2:25:19 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:25:19 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                            # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39405}, goog:processID: 6494, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39405/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 2aa3423589b8249f40cc68888e6fb59b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a booking through the API for cleanup         # com.eventhub.automation.steps.BookingSteps.iCreateABookingThroughTheApiForCleanup()
+  And I directly open protected route "/bookings"             # com.eventhub.automation.steps.AuthSteps.iDirectlyOpenProtectedRoute(java.lang.String)
+  And I open the booking details                              # com.eventhub.automation.steps.BookingSteps.iOpenTheBookingDetails()
+  Then I should see booking for the selected event            # com.eventhub.automation.steps.BookingSteps.iShouldSeeBookingForTheSelectedEvent()
+  When I clean Selenium-created bookings through the API      # com.eventhub.automation.steps.BookingSteps.iCleanSeleniumCreatedBookingsThroughTheApi()
+
+    Embedding failure screenshot [image/png 491743 bytes]
+
+
+@hybrid @ui @stateful @owner-platform @risk-integration @intent-hybrid @impact-integration @p1 @regression @negative @api-cleanup
+Scenario: API-created sold-out event is unavailable in event discovery                      # src/test/resources/features/hybrid/api_ui_hybrid.feature:55
+Dec 22, 2026 2:25:37 AM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find CDP implementation matching 159
+Dec 22, 2026 2:25:37 AM org.openqa.selenium.chromium.ChromiumDriver lambda$new$3
+WARNING: Unable to find version of CDP to use for 159.0.8154.58. You may need to include a dependency on a specific version of the CDP using something similar to `org.seleniumhq.selenium:selenium-devtools-v86:4.45.0` where the version ("v86") matches the version of the chromium-based browser you're using and the version number of the artifact is the same as Selenium's.
+  Given I am signed in to EventHub                                                          # com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub()
+      org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46131}, goog:processID: 6752, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46131/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8152fcbee587b64c7d79dfcd721be388
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+  When I create a sold-out one-seat admin event through the API                             # com.eventhub.automation.steps.AdminSteps.iCreateASoldOutOneSeatAdminEventThroughTheApi()
+  Then the created admin event should show no remaining seats or be unavailable for booking # com.eventhub.automation.steps.AdminSteps.theCreatedAdminEventShouldShowNoRemainingSeatsOrBeUnavailableForBooking()
+
+    Embedding failure screenshot [image/png 491737 bytes]
+
+
+Failed scenarios:
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:25 # Admin can create a disposable event and find it in discovery
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:34 # Sold-out admin event is unavailable from discovery
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:8 # User can book a ticket and view it under My Bookings
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:21 # User can book tickets and see confirmation
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:22 # User can book tickets and see confirmation
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:25 # Booking confirmation shows customer, quantity, event, and total
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:30 # User can view booking details
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:37 # User can cancel a booking
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:44 # User can clear all bookings
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:73 # Booking cannot exceed available tickets
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:103 # Selenium-created bookings can be cleaned through API
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:8 # Booking created through API is visible in My Bookings
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:16 # API-created event is searchable and deep-linkable in the UI
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:23 # API-created event appears in admin management and discovery
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:30 # UI booking for API-created event is visible through the API
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:38 # API cleanup of an API-created booking is reflected in the UI
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:47 # API-created booking details can be opened in the UI
+file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:55 # API-created sold-out event is unavailable in event discovery
+
+23 Scenarios (18 failed, 5 passed)
+108 Steps (18 failed, 70 skipped, 20 passed)
+6m15.107s
+
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39253}, goog:processID: 2301, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39253/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 87e51baed924bac963e781ed9fbe5a0b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43081}, goog:processID: 2572, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43081/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8cc5b7421b374b8e0401d7d90aa745c1
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40753}, goog:processID: 2853, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40753/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 96640567f801eefb903dc718fdc4d28f
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40257}, goog:processID: 3114, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40257/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: a5e172a84ee1e194f4ea847fd94958fa
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44241}, goog:processID: 3374, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44241/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7d23c25849bb2fe44483437e27602a34
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:37935}, goog:processID: 3632, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:37935/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 661e9b8f5aea2bade5ccc7e4cdee36d0
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40803}, goog:processID: 3889, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40803/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 6b26f5fef771ab369c616aa8c0599b3b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44341}, goog:processID: 4146, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ded69981f1f858564f0d3e1034fb4999
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40399}, goog:processID: 4401, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40399/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7e16710a714453f5f290f48749d08f94
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38709}, goog:processID: 4659, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:38709/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9a4707be4ca61b654e02f46a3cf25850
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43685}, goog:processID: 4928, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43685/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 95ac4605667ed814bc4332e9d0a8676d
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:36089}, goog:processID: 5206, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:36089/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 66270e0b0f351ed3a1c2f851d83a0bae
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46213}, goog:processID: 5465, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46213/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3b229d5aa4d6c845cca6fd6053e66824
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43341}, goog:processID: 5721, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c422c151c6ce6d5bcfb305b8eb0b3cba
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:45939}, goog:processID: 5978, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:45939/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7121d40670bc8b72e891edc804028827
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39403}, goog:processID: 6238, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39403/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 1b8476dacfc137b3ba277f2fb38ecc07
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39405}, goog:processID: 6494, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39405/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 2aa3423589b8249f40cc68888e6fb59b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46131}, goog:processID: 6752, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46131/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8152fcbee587b64c7d79dfcd721be388
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+
+[ERROR] Tests run: 23, Failures: 18, Errors: 0, Skipped: 0, Time elapsed: 383.3 s <<< FAILURE! -- in TestSuite
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Admin can create a disposable event and find it in discovery", "Admin event management"](1) -- Time elapsed: 30.61 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39253}, goog:processID: 2301, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39253/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 87e51baed924bac963e781ed9fbe5a0b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Sold-out admin event is unavailable from discovery", "Admin event management"](2) -- Time elapsed: 20.19 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43081}, goog:processID: 2572, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43081/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8cc5b7421b374b8e0401d7d90aa745c1
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can book a ticket and view it under My Bookings", "Event booking lifecycle"](8) -- Time elapsed: 18.56 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40753}, goog:processID: 2853, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40753/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 96640567f801eefb903dc718fdc4d28f
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can book tickets and see confirmation", "Event booking lifecycle"](9) -- Time elapsed: 18.20 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40257}, goog:processID: 3114, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40257/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: a5e172a84ee1e194f4ea847fd94958fa
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can book tickets and see confirmation", "Event booking lifecycle"](10) -- Time elapsed: 18.21 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44241}, goog:processID: 3374, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44241/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7d23c25849bb2fe44483437e27602a34
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Booking confirmation shows customer, quantity, event, and total", "Event booking lifecycle"](11) -- Time elapsed: 18.17 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:37935}, goog:processID: 3632, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:37935/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 661e9b8f5aea2bade5ccc7e4cdee36d0
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can view booking details", "Event booking lifecycle"](12) -- Time elapsed: 18.22 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40803}, goog:processID: 3889, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40803/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 6b26f5fef771ab369c616aa8c0599b3b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can cancel a booking", "Event booking lifecycle"](13) -- Time elapsed: 18.20 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44341}, goog:processID: 4146, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ded69981f1f858564f0d3e1034fb4999
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["User can clear all bookings", "Event booking lifecycle"](14) -- Time elapsed: 18.21 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40399}, goog:processID: 4401, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40399/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7e16710a714453f5f290f48749d08f94
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Booking cannot exceed available tickets", "Event booking lifecycle"](15) -- Time elapsed: 19.77 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38709}, goog:processID: 4659, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:38709/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9a4707be4ca61b654e02f46a3cf25850
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Selenium-created bookings can be cleaned through API", "Event booking lifecycle"](16) -- Time elapsed: 18.12 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43685}, goog:processID: 4928, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43685/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 95ac4605667ed814bc4332e9d0a8676d
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["Booking created through API is visible in My Bookings", "API and UI hybrid coverage"](17) -- Time elapsed: 18.53 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:36089}, goog:processID: 5206, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:36089/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 66270e0b0f351ed3a1c2f851d83a0bae
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["API-created event is searchable and deep-linkable in the UI", "API and UI hybrid coverage"](18) -- Time elapsed: 19.76 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46213}, goog:processID: 5465, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46213/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3b229d5aa4d6c845cca6fd6053e66824
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["API-created event appears in admin management and discovery", "API and UI hybrid coverage"](19) -- Time elapsed: 19.52 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43341}, goog:processID: 5721, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c422c151c6ce6d5bcfb305b8eb0b3cba
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["UI booking for API-created event is visible through the API", "API and UI hybrid coverage"](20) -- Time elapsed: 19.72 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:45939}, goog:processID: 5978, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:45939/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7121d40670bc8b72e891edc804028827
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["API cleanup of an API-created booking is reflected in the UI", "API and UI hybrid coverage"](21) -- Time elapsed: 19.75 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39403}, goog:processID: 6238, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39403/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 1b8476dacfc137b3ba277f2fb38ecc07
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["API-created booking details can be opened in the UI", "API and UI hybrid coverage"](22) -- Time elapsed: 18.18 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39405}, goog:processID: 6494, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39405/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 2aa3423589b8249f40cc68888e6fb59b
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[ERROR] com.eventhub.automation.runners.CucumberTestRunner.runScenario["API-created sold-out event is unavailable in event discovery", "API and UI hybrid coverage"](23) -- Time elapsed: 19.87 s <<< FAILURE!
+org.openqa.selenium.TimeoutException: 
+Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46131}, goog:processID: 6752, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46131/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8152fcbee587b64c7d79dfcd721be388
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:85)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:234)
+	at com.eventhub.automation.utils.Waits.loadingComplete(Waits.java:49)
+	at com.eventhub.automation.utils.Waits.appReady(Waits.java:45)
+	at com.eventhub.automation.pages.BasePage.open(BasePage.java:20)
+	at com.eventhub.automation.pages.LoginPage.openLoginPage(LoginPage.java:18)
+	at com.eventhub.automation.steps.AuthSteps.iAmSignedInToEventHub(AuthSteps.java:30)
+	at ✽.I am signed in to EventHub(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature:5)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39403}, goog:processID: 6238, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39403/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 1b8476dacfc137b3ba277f2fb38ecc07
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39405}, goog:processID: 6494, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39405/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 2aa3423589b8249f40cc68888e6fb59b
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43341}, goog:processID: 5721, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: c422c151c6ce6d5bcfb305b8eb0b3cba
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46213}, goog:processID: 5465, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46213/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 3b229d5aa4d6c845cca6fd6053e66824
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:46131}, goog:processID: 6752, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:46131/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8152fcbee587b64c7d79dfcd721be388
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:39253}, goog:processID: 2301, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:39253/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 87e51baed924bac963e781ed9fbe5a0b
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:38709}, goog:processID: 4659, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:38709/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 9a4707be4ca61b654e02f46a3cf25850
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:37935}, goog:processID: 3632, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:37935/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 661e9b8f5aea2bade5ccc7e4cdee36d0
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:36089}, goog:processID: 5206, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:36089/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 66270e0b0f351ed3a1c2f851d83a0bae
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43685}, goog:processID: 4928, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43685/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 95ac4605667ed814bc4332e9d0a8676d
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:43081}, goog:processID: 2572, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:43081/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 8cc5b7421b374b8e0401d7d90aa745c1
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:45939}, goog:processID: 5978, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:45939/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7121d40670bc8b72e891edc804028827
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40753}, goog:processID: 2853, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40753/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 96640567f801eefb903dc718fdc4d28f
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44241}, goog:processID: 3374, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44241/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7d23c25849bb2fe44483437e27602a34
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40257}, goog:processID: 3114, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40257/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: a5e172a84ee1e194f4ea847fd94958fa
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:44341}, goog:processID: 4146, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:44341/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: ded69981f1f858564f0d3e1034fb4999
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40399}, goog:processID: 4401, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40399/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 7e16710a714453f5f290f48749d08f94
+[ERROR]   CucumberTestRunner.runScenario » Timeout Expected condition failed: waiting for com.eventhub.automation.utils.Waits$$Lambda$1426/0x00007f4c3c8b3058@60157589
+(tried for 15 seconds with 500 milliseconds interval)
+Build info: version: '4.45.0', revision: 'cd6a3cd cd6a3cdfca6970f62e5bc8344109d0fe0e2af05e'
+System info: os.name: 'Linux', os.arch: 'amd64', os.version: '7.0.0-1024-azure', java.version: '17.0.21.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.58, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: /tmp/org.chromium.Chromium....}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:40803}, goog:processID: 3889, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: linux, proxy: Proxy(), se:cdp: ws://localhost:40803/devtoo..., se:cdpVersion: 159.0.8154.58, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (X11; Linux x86..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 6b26f5fef771ab369c616aa8c0599b3b
+[INFO] 
+[ERROR] Tests run: 23, Failures: 18, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:30 min
+[INFO] Finished at: 2026-12-22T02:25:57Z
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.3.1:test (default-test) on project eventhub-selenium-bdd: There are test failures.
+[ERROR] 
+[ERROR] Please refer to /home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/target/surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

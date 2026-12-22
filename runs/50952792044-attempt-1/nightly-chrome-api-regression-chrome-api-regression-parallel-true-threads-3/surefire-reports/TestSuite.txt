@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: TestSuite
+-------------------------------------------------------------------------------
+Tests run: 26, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 38.40 s <<< FAILURE! -- in TestSuite
+com.eventhub.automation.runners.ParallelCucumberTestRunner.runScenario["Event list maps to POJO responses with required business fields", "EventHub API contract"](2) -- Time elapsed: 1.758 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting all elements of:
+  [com.eventhub.automation.models.EventResponse@41fb9db0,
+    com.eventhub.automation.models.EventResponse@6ab4a0f4,
+    com.eventhub.automation.models.EventResponse@21b5839a,
+    com.eventhub.automation.models.EventResponse@3daf0,
+    com.eventhub.automation.models.EventResponse@4ca54dfd,
+    com.eventhub.automation.models.EventResponse@72a8b927,
+    com.eventhub.automation.models.EventResponse@1d88c15d]
+to satisfy given requirements, but these elements did not:
+
+com.eventhub.automation.models.EventResponse@4ca54dfd
+error: 
+Expecting not blank but was: ""
+
+com.eventhub.automation.models.EventResponse@72a8b927
+error: 
+Expecting not blank but was: ""
+	at com.eventhub.automation.api.ApiAssertions.assertEventsMapToPojoList(ApiAssertions.java:54)
+	at com.eventhub.automation.steps.ApiSteps.theApiEventsResponseShouldMapToEventListPojosWithBusinessFields(ApiSteps.java:184)
+	at ✽.the API events response should map to event list POJOs with business fields(file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/api/api_contract.feature:34)
+
