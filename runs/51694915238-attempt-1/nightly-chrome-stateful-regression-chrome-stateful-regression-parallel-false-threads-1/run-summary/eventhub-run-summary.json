@@ -1,0 +1,70 @@
+{
+  "runId" : "run-20261225003507",
+  "timestamp" : "2026-12-25T00:41:08.787143938",
+  "environment" : "qa",
+  "suiteName" : "stateful-regression",
+  "browser" : "chrome",
+  "headless" : "true",
+  "executionTarget" : "local",
+  "seleniumRemoteUrl" : "http://localhost:4444/wd/hub",
+  "parallel" : "none",
+  "threadCount" : "2",
+  "tags" : "@stateful",
+  "passedScenarios" : 5,
+  "failedScenarios" : 18,
+  "totalScenarios" : 23,
+  "retriedScenarios" : 0,
+  "maxAllowedRetries" : 0,
+  "retryThresholdPassed" : true,
+  "slowestScenarios" : [ {
+    "id" : "dcad10a9-ff24-4bbc-a217-8aa326a209f4",
+    "name" : "Admin can create a disposable event and find it in discovery",
+    "uri" : "file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature",
+    "line" : 25,
+    "status" : "FAILED",
+    "durationMs" : 19079,
+    "tags" : [ "@admin", "@ui", "@owner-platform", "@risk-admin", "@intent-admin", "@impact-admin", "@p1", "@regression", "@stateful", "@api-cleanup" ],
+    "browser" : "chrome",
+    "environment" : "qa"
+  }, {
+    "id" : "0c50928f-ca10-405f-8d86-a41a4ebda298",
+    "name" : "Booking created through API is visible in My Bookings",
+    "uri" : "file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/hybrid/api_ui_hybrid.feature",
+    "line" : 8,
+    "status" : "FAILED",
+    "durationMs" : 17788,
+    "tags" : [ "@hybrid", "@ui", "@stateful", "@owner-platform", "@risk-integration", "@intent-hybrid", "@impact-integration", "@p1", "@regression" ],
+    "browser" : "chrome",
+    "environment" : "qa"
+  }, {
+    "id" : "7b12e228-7c85-4862-a8ce-ea91a3200b16",
+    "name" : "Sold-out admin event is unavailable from discovery",
+    "uri" : "file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/admin/admin_event_management.feature",
+    "line" : 34,
+    "status" : "FAILED",
+    "durationMs" : 17642,
+    "tags" : [ "@admin", "@ui", "@owner-platform", "@risk-admin", "@intent-admin", "@impact-admin", "@p1", "@regression", "@stateful", "@api-cleanup", "@negative", "@intent-capacity" ],
+    "browser" : "chrome",
+    "environment" : "qa"
+  }, {
+    "id" : "e4242d4e-1a0b-4e65-8050-918352f08b0f",
+    "name" : "User can book tickets and see confirmation",
+    "uri" : "file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature",
+    "line" : 22,
+    "status" : "FAILED",
+    "durationMs" : 17504,
+    "tags" : [ "@bookings", "@ui", "@owner-platform", "@risk-revenue", "@intent-booking", "@impact-bookings", "@p1", "@regression", "@stateful" ],
+    "browser" : "chrome",
+    "environment" : "qa"
+  }, {
+    "id" : "2b9144ff-723c-4f53-8aae-b1ae78f8cfd0",
+    "name" : "Booking confirmation shows customer, quantity, event, and total",
+    "uri" : "file:///home/runner/work/EventHub-Selenium-BDD/EventHub-Selenium-BDD/src/test/resources/features/bookings/booking_lifecycle.feature",
+    "line" : 25,
+    "status" : "FAILED",
+    "durationMs" : 17497,
+    "tags" : [ "@bookings", "@ui", "@owner-platform", "@risk-revenue", "@intent-booking", "@impact-bookings", "@p1", "@regression", "@stateful", "@critical" ],
+    "browser" : "chrome",
+    "environment" : "qa"
+  } ]
+}
